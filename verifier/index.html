@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$BTCWHALE — Post-Quantum Receipt Verifier</title>
+<meta name="description" content="Verify BTCWHALE adoption receipts signed with ML-DSA-44 (NIST FIPS 204), entirely in your browser.">
+<style>
+:root{--navy:#0D1B2A;--panel:#132639;--line:#24405c;--green:#4BE38A;--gold:#E9B44C;--text:#eaf2f8;--muted:#9db4c6;--bad:#ff7a7a}
+*{box-sizing:border-box} body{margin:0;background:var(--navy);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:32px 20px 56px}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero img{width:150px;height:150px;object-fit:cover;border-radius:24px;border:2px solid var(--line)}
+h1{margin:0 0 6px;font-size:clamp(28px,5vw,42px);line-height:1.1} h1 .g{color:var(--green)}
+.tag{color:var(--gold);font-weight:700;margin:0 0 8px}
+.mint{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);word-break:break-all}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+h2{margin:0 0 10px;font-size:20px} p{margin:8px 0} .muted{color:var(--muted)}
+button{background:var(--green);color:#06240f;border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer;margin:6px 8px 6px 0}
+button.secondary{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+button:hover{filter:brightness(1.08)}
+textarea{width:100%;min-height:150px;background:#0a1521;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+#result{display:none;margin-top:16px;border-radius:14px;padding:16px 18px;border:1.5px solid var(--line)}
+#result.ok{display:block;border-color:var(--green)} #result.bad{display:block;border-color:var(--bad)}
+#result .verdict{font-size:22px;font-weight:900} #result.ok .verdict{color:var(--green)} #result.bad .verdict{color:var(--bad)}
+mono,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+ul{margin:8px 0;padding-left:20px} footer{color:var(--muted);font-size:13.5px;margin-top:26px}
+strong.gold{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img src="mascot.webp" alt="BTCWHALE mascot — blue whale in a green hoodie and sunglasses">
+    <div>
+      <p class="tag">RECEIPTS, NOT PROMISES</p>
+      <h1>Post-Quantum<br><span class="g">Receipt Verifier</span></h1>
+      <p>$BTCWHALE adoption receipts, signed with <strong>ML-DSA-44</strong> (NIST FIPS 204).<br>Check one yourself — everything runs in your browser.</p>
+      <p class="mint">$BTCWHALE · Xw8qbHSdUKKZEgbUwCLUQctuof7ocbyU1Syy158pump</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Try it</h2>
+    <p class="muted">The sample chain below is real: two receipts signed with the pinned ML-DSA-44 key
+    <span class="mono" id="keyid"></span>. Verify it clean, then run the tamper demo — one changed number and the math says no.</p>
+    <button id="verify-sample">Verify the sample chain</button>
+    <button id="tamper" class="secondary">Tamper demo — change one number</button>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>Verify your own receipt</h2>
+    <p class="muted">Paste one receipt JSON, or an array of receipts for a full chain. Nothing leaves this page — no server, no wallet connect, no tracking.</p>
+    <textarea id="paste" spellcheck="false" placeholder='{"payload": {...}, "hash": "...", "alg": "ML-DSA-44", ...}'></textarea>
+    <button id="verify-paste">Verify pasted JSON</button>
+    <button id="load-sample" class="secondary">Load sample JSON</button>
+  </section>
+
+  <section class="card">
+    <h2>Exactly what this proves — and what it doesn't</h2>
+    <ul>
+      <li><strong class="gold">Protected:</strong> receipt authenticity, integrity and order. Only the signing-key holder can issue a receipt, and any edit, removal or reorder breaks the SHA-256 hash, the ML-DSA-44 signature, or the chain — to the strength of NIST FIPS 204, including against a future quantum attacker.</li>
+      <li><strong class="gold">Not protected:</strong> Solana account keys are still Ed25519. Wallets, token transfers and the $BTCWHALE mint are unchanged. This does <em>not</em> make $BTCWHALE, Solana or any wallet “quantum-safe,” and we never claim it does.</li>
+      <li>A signature proves a receipt was issued and unchanged. Public records prove the underlying event.</li>
+      <li>ML-DSA-44 is one of the schemes named in Solana's public post-quantum roadmap. That is alignment only — no registration, no endorsement, no partnership.</li>
+      <li>Receipts carry aggregate fields only. No names, no client data, ever.</li>
+    </ul>
+  </section>
+
+  <footer>Open source math: noble-post-quantum (MIT), vendored locally — no CDN, works offline. Context <span class="mono">btcwhale-pq-receipt-v1</span>. Cats put quantum in the name. Whale put it in the receipts.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
