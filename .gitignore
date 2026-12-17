@@ -1,0 +1,23 @@
+# Secrets and signing material — never commit
+keys/
+**/keys/
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+*secret*
+*credential*
+*private-key*
+*signing-key*
+id_rsa*
+id_ed25519*
+
+# Local environments and caches
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
